@@ -35,17 +35,16 @@ define('DB_PASS', '12345');
 define('DB_NAME', 'fittrack_db');
 define('DB_CHARSET', 'utf8mb4');
 
-// Base URL configuration (dynamically detected or customized)
+// Base URL configuration
 $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? "https://" : "http://";
 $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
-$scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME']));
-$baseUrl = $protocol . $host . rtrim($scriptDir, '/');
+$projectUri = '/WAD Project/FitTrack';
 
 // App Constants
 define('APP_NAME', 'FitTrack');
 define('APP_TAGLINE', 'Smart Gym Management & Operations Platform');
 define('APP_VERSION', '1.0.0');
-define('BASE_URL', $baseUrl);
+define('BASE_URL', $protocol . $host . $projectUri);
 
 // Path Constants
 define('PATH_INCLUDES', APP_ROOT . '/includes');
@@ -58,3 +57,7 @@ define('PATH_ASSETS', APP_ROOT . '/assets');
 // Upload configurations
 define('MAX_UPLOAD_SIZE', 2 * 1024 * 1024); // 2MB
 define('ALLOWED_IMAGE_TYPES', ['image/jpeg', 'image/png', 'image/webp']);
+
+// Auto-load core utility helpers
+require_once PATH_INCLUDES . '/functions.php';
+

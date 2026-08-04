@@ -34,4 +34,3 @@ $currentUser = currentUser();
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css">
 </head>
 <body>
-    <div class="d-flex">

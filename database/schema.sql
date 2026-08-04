@@ -339,14 +339,13 @@ INSERT INTO `settings` (`setting_key`, `setting_value`, `setting_group`, `descri
 ('membership_expiry_reminder_days', '7', 'automation', 'Days prior to send expiry alert'),
 ('default_tax_percentage', '0', 'financial', 'Sales / VAT Tax percentage');
 
--- 3. Users Seed (Default Passwords: 'password' or 'admin123')
--- Bcrypt Hash for 'admin123': $2y$10$TKh8H1.PfQx37YgCzwiKb.KjNyWgaHb9cbcoQgdIVFlYg7B77UdFm
--- Bcrypt Hash for 'password': $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi
+-- 3. Users Seed (Default Password: 'admin123')
+-- Valid Bcrypt Hash for 'admin123': $2y$10$r/fK7qFIne7yIa5liXbHoe7BtpJCUPnK7rf5y5LuJcaJaazmYtiN.
 INSERT INTO `users` (`id`, `role_id`, `username`, `password_hash`, `full_name`, `email`, `phone`, `status`, `created_at`) VALUES
-(1, 1, 'admin', '$2y$10$TKh8H1.PfQx37YgCzwiKb.KjNyWgaHb9cbcoQgdIVFlYg7B77UdFm', 'Supun Weerasinghe', 'admin@fittrack.lk', '0771234567', 'Active', NOW()),
-(2, 2, 'receptionist', '$2y$10$TKh8H1.PfQx37YgCzwiKb.KjNyWgaHb9cbcoQgdIVFlYg7B77UdFm', 'Kavindi Dilshani', 'kavindi@fittrack.lk', '0712345678', 'Active', NOW()),
-(3, 3, 'trainer_kasun', '$2y$10$TKh8H1.PfQx37YgCzwiKb.KjNyWgaHb9cbcoQgdIVFlYg7B77UdFm', 'Kasun Bandara', 'kasun.trainer@fittrack.lk', '0763456789', 'Active', NOW()),
-(4, 3, 'trainer_anusha', '$2y$10$TKh8H1.PfQx37YgCzwiKb.KjNyWgaHb9cbcoQgdIVFlYg7B77UdFm', 'Anusha Perera', 'anusha.trainer@fittrack.lk', '0784567890', 'Active', NOW());
+(1, 1, 'admin', '$2y$10$r/fK7qFIne7yIa5liXbHoe7BtpJCUPnK7rf5y5LuJcaJaazmYtiN.', 'Supun Weerasinghe', 'admin@fittrack.lk', '0771234567', 'Active', NOW()),
+(2, 2, 'receptionist', '$2y$10$r/fK7qFIne7yIa5liXbHoe7BtpJCUPnK7rf5y5LuJcaJaazmYtiN.', 'Kavindi Dilshani', 'kavindi@fittrack.lk', '0712345678', 'Active', NOW()),
+(3, 3, 'trainer_kasun', '$2y$10$r/fK7qFIne7yIa5liXbHoe7BtpJCUPnK7rf5y5LuJcaJaazmYtiN.', 'Kasun Bandara', 'kasun.trainer@fittrack.lk', '0763456789', 'Active', NOW()),
+(4, 3, 'trainer_anusha', '$2y$10$r/fK7qFIne7yIa5liXbHoe7BtpJCUPnK7rf5y5LuJcaJaazmYtiN.', 'Anusha Perera', 'anusha.trainer@fittrack.lk', '0784567890', 'Active', NOW());
 
 -- 4. Membership Plans Seed
 INSERT INTO `membership_plans` (`id`, `plan_name`, `duration_months`, `price`, `registration_fee`, `description`, `features`, `is_active`) VALUES
