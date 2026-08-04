@@ -6,6 +6,7 @@
 if (!defined('APP_ROOT')) {
     require_once dirname(__DIR__) . '/config/config.php';
 }
+require_once __DIR__ . '/functions.php';
 
 /**
  * Check if user is logged in
