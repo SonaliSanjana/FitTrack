@@ -1,12 +1,12 @@
 <?php
 /**
- * FitTrack - Database Connection Class (Singleton Pattern with PDO)
+ * FitTrack - Database Connection & Query Wrapper Class (Singleton Pattern with PDO)
  */
 
 class Database {
     private static ?PDO $instance = null;
 
-    // Private constructor to prevent direct creation of object
+    // Private constructor to prevent direct instantiation
     private function __construct() {}
     
     // Prevent cloning
@@ -20,7 +20,6 @@ class Database {
      */
     public static function getInstance(): PDO {
         if (self::$instance === null) {
-            // Require config if constants not defined
             if (!defined('DB_HOST')) {
                 require_once dirname(__DIR__) . '/config/config.php';
             }
@@ -35,7 +34,6 @@ class Database {
             try {
                 self::$instance = new PDO($dsn, DB_USER, DB_PASS, $options);
             } catch (PDOException $e) {
-                // In development, display error; in production, show friendly message
                 if (defined('APP_ENV') && APP_ENV === 'development') {
                     die("Database Connection Error: " . $e->getMessage());
                 } else {
@@ -45,5 +43,65 @@ class Database {
         }
 
         return self::$instance;
+    }
+
+    /**
+     * Execute a parameterized SQL query and return PDOStatement
+     */
+    public static function query(string $sql, array $params = []): PDOStatement {
+        $pdo = self::getInstance();
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute($params);
+        return $stmt;
+    }
+
+    /**
+     * Fetch all records matching the query
+     */
+    public static function fetchAll(string $sql, array $params = []): array {
+        return self::query($sql, $params)->fetchAll();
+    }
+
+    /**
+     * Fetch single record matching the query
+     */
+    public static function fetchOne(string $sql, array $params = []): ?array {
+        $result = self::query($sql, $params)->fetch();
+        return $result ?: null;
+    }
+
+    /**
+     * Fetch single scalar value (e.g. COUNT(*))
+     */
+    public static function fetchColumn(string $sql, array $params = []) {
+        return self::query($sql, $params)->fetchColumn();
+    }
+
+    /**
+     * Get last inserted record ID
+     */
+    public static function lastInsertId(): string {
+        return self::getInstance()->lastInsertId();
+    }
+
+    /**
+     * Begin Database Transaction
+     */
+    public static function beginTransaction(): bool {
+        return self::getInstance()->beginTransaction();
+    }
+
+    /**
+     * Commit Database Transaction
+     */
+    public static function commit(): bool {
+        return self::getInstance()->commit();
+    }
+
+    /**
+     * Rollback Database Transaction
+     */
+    public static function rollBack(): bool {
+        return self::getInstance()->rollBack();
     }
 }
