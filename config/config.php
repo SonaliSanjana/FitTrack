@@ -31,7 +31,7 @@ if (session_status() === PHP_SESSION_NONE) {
 // Database Credentials
 define('DB_HOST', 'localhost');
 define('DB_USER', 'root');
-define('DB_PASS', '');
+define('DB_PASS', '12345');
 define('DB_NAME', 'fittrack_db');
 define('DB_CHARSET', 'utf8mb4');
 
