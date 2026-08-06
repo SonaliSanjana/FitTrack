@@ -101,7 +101,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
 
-    <div class="login-card">
+    <div class="d-flex flex-column align-items-center w-100">
+        <div class="mb-3">
+            <a href="<?= BASE_URL ?>" class="text-white text-opacity-75 text-decoration-none small fw-semibold">
+                <i class="fa-solid fa-arrow-left me-1"></i> &larr; Back to Public Website
+            </a>
+        </div>
+
+        <div class="login-card">
         <!-- Logo & Header -->
         <div class="text-center mb-4">
             <div class="brand-icon-box">
@@ -152,29 +159,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
             </div>
 
-            <button type="submit" class="btn btn-primary-custom w-100 py-2 mt-2">
+            <button type="submit" class="btn btn-primary-custom w-100 py-2 mt-3">
                 <i class="fa-solid fa-arrow-right-to-bracket me-2"></i> Sign In to FitTrack
             </button>
         </form>
-
-        <!-- Quick Demo Credentials for Fast Evaluation -->
-        <div class="mt-4 pt-3 border-top text-center">
-            <small class="text-muted d-block mb-2 fw-semibold">Quick Demo Login (Click to Fill):</small>
-            <div class="d-flex flex-wrap justify-content-center gap-1">
-                <span class="badge bg-dark demo-badge px-2 py-1" onclick="fillDemo('admin', 'admin123')">
-                    <i class="fa-solid fa-shield-halved me-1"></i>Admin
-                </span>
-                <span class="badge bg-secondary demo-badge px-2 py-1" onclick="fillDemo('manager', 'manager123')">
-                    <i class="fa-solid fa-user-tie me-1"></i>Manager
-                </span>
-                <span class="badge bg-primary demo-badge px-2 py-1" onclick="fillDemo('receptionist', 'rec123')">
-                    <i class="fa-solid fa-headset me-1"></i>Receptionist
-                </span>
-            </div>
-        </div>
     </div>
 
-    <!-- Script for password toggle and demo fill -->
+    <!-- Script for password toggle -->
     <script>
         const togglePassword = document.getElementById('togglePassword');
         const passwordInput = document.getElementById('password');
@@ -187,11 +178,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 eyeIcon.classList.toggle('fa-eye');
                 eyeIcon.classList.toggle('fa-eye-slash');
             });
-        }
-
-        function fillDemo(user, pass) {
-            document.getElementById('username').value = user;
-            document.getElementById('password').value = pass;
         }
     </script>
 </body>

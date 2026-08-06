@@ -56,6 +56,13 @@ class Database {
     }
 
     /**
+     * Execute a statement and return affected row count
+     */
+    public static function execute(string $sql, array $params = []): int {
+        return self::query($sql, $params)->rowCount();
+    }
+
+    /**
      * Fetch all records matching the query
      */
     public static function fetchAll(string $sql, array $params = []): array {

@@ -31,30 +31,21 @@ $activePage = $activePage ?? 'dashboard';
                 </a>
             </li>
 
-            <li class="nav-header">Members & Plans</li>
+            <li class="nav-header">Front Desk Operations</li>
 
             <li>
                 <a href="<?= BASE_URL ?>/views/members/index.php" class="nav-link <?= ($activePage === 'members') ? 'active' : '' ?>">
                     <i class="fa-solid fa-users"></i>
-                    <span>Members</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="<?= BASE_URL ?>/views/plans/index.php" class="nav-link <?= ($activePage === 'plans') ? 'active' : '' ?>">
-                    <i class="fa-solid fa-id-card-clip"></i>
-                    <span>Membership Plans</span>
+                    <span>Members Directory</span>
                 </a>
             </li>
 
             <li>
                 <a href="<?= BASE_URL ?>/views/attendance/index.php" class="nav-link <?= ($activePage === 'attendance') ? 'active' : '' ?>">
                     <i class="fa-solid fa-clipboard-user"></i>
-                    <span>Attendance</span>
+                    <span>Attendance Check-in</span>
                 </a>
             </li>
-
-            <li class="nav-header">Operations & Finance</li>
 
             <li>
                 <a href="<?= BASE_URL ?>/views/payments/index.php" class="nav-link <?= ($activePage === 'payments') ? 'active' : '' ?>">
@@ -66,14 +57,24 @@ $activePage = $activePage ?? 'dashboard';
             <li>
                 <a href="<?= BASE_URL ?>/views/classes/index.php" class="nav-link <?= ($activePage === 'classes') ? 'active' : '' ?>">
                     <i class="fa-solid fa-calendar-days"></i>
-                    <span>Workout Classes</span>
+                    <span>Class Timetable</span>
+                </a>
+            </li>
+
+            <?php if ($currentRole === 'Admin'): ?>
+            <li class="nav-header">Gym Administration</li>
+
+            <li>
+                <a href="<?= BASE_URL ?>/views/plans/index.php" class="nav-link <?= ($activePage === 'plans') ? 'active' : '' ?>">
+                    <i class="fa-solid fa-id-card-clip"></i>
+                    <span>Membership Plans</span>
                 </a>
             </li>
 
             <li>
                 <a href="<?= BASE_URL ?>/views/trainers/index.php" class="nav-link <?= ($activePage === 'trainers') ? 'active' : '' ?>">
                     <i class="fa-solid fa-person-running"></i>
-                    <span>Trainers</span>
+                    <span>Trainers Management</span>
                 </a>
             </li>
 
@@ -84,8 +85,6 @@ $activePage = $activePage ?? 'dashboard';
                 </a>
             </li>
 
-            <?php if ($currentRole === 'Admin'): ?>
-            <li class="nav-header">Administration</li>
             <li>
                 <a href="<?= BASE_URL ?>/views/reports/index.php" class="nav-link <?= ($activePage === 'reports') ? 'active' : '' ?>">
                     <i class="fa-solid fa-chart-line"></i>

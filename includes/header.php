@@ -31,6 +31,6 @@ $currentUser = currentUser();
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     
     <!-- Custom FitTrack CSS -->
-    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css?v=<?= file_exists(PATH_ASSETS . '/css/style.css') ? filemtime(PATH_ASSETS . '/css/style.css') : time() ?>">
 </head>
 <body>

@@ -57,3 +57,18 @@ function requireRole($allowedRoles): void {
         redirect('views/dashboard/index.php');
     }
 }
+
+/**
+ * Check if the currently logged in user has a specific role
+ * 
+ * @param array|string $roles (e.g. 'Admin' or ['Admin', 'Receptionist'])
+ */
+function hasRole($roles): bool {
+    if (!isLoggedIn()) {
+        return false;
+    }
+    $allowed = is_array($roles) ? $roles : [$roles];
+    $currentRole = $_SESSION['role_name'] ?? '';
+    return in_array($currentRole, $allowed);
+}
+
