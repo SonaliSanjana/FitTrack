@@ -41,6 +41,30 @@ document.addEventListener('DOMContentLoaded', function () {
             } catch (e) {}
         }, 5000);
     });
+
+    // 4. Live Real-Time Date & Clock in Navbar
+    function updateNavbarClock() {
+        const dateEl = document.getElementById('navLiveDate');
+        const timeEl = document.getElementById('navLiveTime');
+        if (!dateEl && !timeEl) return;
+
+        const now = new Date();
+
+        if (dateEl) {
+            const dateOptions = { weekday: 'short', month: 'short', day: '2-digit', year: 'numeric' };
+            dateEl.textContent = now.toLocaleDateString('en-US', dateOptions);
+        }
+
+        if (timeEl) {
+            const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+            timeEl.textContent = now.toLocaleTimeString('en-US', timeOptions);
+        }
+    }
+
+    if (document.getElementById('navLiveTime') || document.getElementById('navLiveDate')) {
+        updateNavbarClock();
+        setInterval(updateNavbarClock, 1000);
+    }
 });
 
 /**

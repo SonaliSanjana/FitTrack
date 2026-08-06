@@ -41,8 +41,10 @@ class User extends Model {
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
-        // Regenerate session ID to prevent session fixation
-        session_regenerate_id(true);
+        // Regenerate session ID to prevent session fixation if headers not sent
+        if (!headers_sent()) {
+            session_regenerate_id(true);
+        }
 
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['username'] = $user['username'];

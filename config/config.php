@@ -47,6 +47,7 @@ define('APP_VERSION', '1.0.0');
 define('BASE_URL', $protocol . $host . $projectUri);
 
 // Path Constants
+define('PATH_ROOT', APP_ROOT);
 define('PATH_INCLUDES', APP_ROOT . '/includes');
 define('PATH_CLASSES', APP_ROOT . '/classes');
 define('PATH_CONTROLLERS', APP_ROOT . '/controllers');

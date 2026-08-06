@@ -327,6 +327,122 @@ a {
     outline: none;
 }
 
+/* Predefined Benefits Picker */
+.benefit-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 50rem;
+    background: #ffffff;
+    border: 1.5px solid var(--border-color);
+    color: var(--text-main);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.benefit-chip:hover {
+    border-color: #cbd5e1;
+    background: #f8fafc;
+    transform: translateY(-1px);
+}
+
+.benefit-chip.active {
+    background: #fff3e0;
+    border-color: var(--primary-color);
+    color: var(--primary-hover);
+    box-shadow: 0 2px 8px var(--primary-glow);
+    font-weight: 600;
+}
+
+.benefit-chip .chip-icon {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+}
+
+.benefit-chip.active .chip-icon {
+    color: var(--primary-color);
+}
+
+.benefit-chip .check-indicator {
+    display: none;
+    font-size: 0.75rem;
+    color: var(--primary-color);
+}
+
+.benefit-chip.active .check-indicator {
+    display: inline-block;
+}
+
+.selected-perk-pill, .selected-benefit-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.85rem;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 50rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #1e293b;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    transition: all 0.2s ease;
+    animation: perkPopIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.selected-perk-pill:hover, .selected-benefit-tag:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.07);
+}
+
+.selected-perk-pill .pill-check-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #10b981;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    flex-shrink: 0;
+}
+
+.selected-perk-pill .btn-del-perk, .selected-benefit-tag .remove-btn {
+    border: none;
+    background: #f1f5f9;
+    color: #64748b;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    margin-left: 0.25rem;
+    padding: 0;
+    outline: none;
+    line-height: 1;
+}
+
+.selected-perk-pill .btn-del-perk:hover, .selected-benefit-tag .remove-btn:hover {
+    background: #ef4444;
+    color: #ffffff;
+    transform: scale(1.1);
+}
+
+@keyframes perkPopIn {
+    0% { opacity: 0; transform: scale(0.85); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+
 /* Footer */
 .app-footer {
     padding: 1.25rem 2rem;

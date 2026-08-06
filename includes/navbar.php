@@ -16,8 +16,17 @@ $currentUser = currentUser();
     </div>
 
     <div class="d-flex align-items-center gap-3">
+        <!-- Live Real-Time Date & Clock Widget -->
+        <div class="d-none d-md-flex align-items-center gap-2 px-3 py-1 bg-light rounded-pill border text-secondary shadow-sm" style="font-size: 0.85rem;">
+            <i class="fa-regular fa-calendar-days text-primary"></i>
+            <span id="navLiveDate" class="fw-medium text-dark"><?= date('D, M d, Y') ?></span>
+            <span class="text-muted opacity-50">&bull;</span>
+            <i class="fa-regular fa-clock text-primary"></i>
+            <span id="navLiveTime" class="fw-bold font-monospace text-primary"><?= date('h:i:s A') ?></span>
+        </div>
+
         <!-- Quick Action Button -->
-        <a href="<?= BASE_URL ?>/views/attendance/index.php" class="btn btn-sm btn-outline-secondary d-none d-sm-inline-flex align-items-center gap-1">
+        <a href="<?= BASE_URL ?>/views/attendance/index.php" class="btn btn-sm btn-outline-secondary d-none d-lg-inline-flex align-items-center gap-1">
             <i class="fa-solid fa-qrcode text-primary"></i>
             <span>Quick Check-in</span>
         </a>
